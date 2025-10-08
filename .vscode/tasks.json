@@ -1,0 +1,55 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        // Python Task
+        {
+            "label": "Run Python File",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "${file}"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "detail": "Run Python file without debugging"
+        },
+        
+        // C++ Task (assuming g++ is the compiler)
+        {
+            "label": "Run C++ File",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-o", "${fileDirname}/${fileBasenameNoExtension}",
+                "${file}",
+                "&&", 
+                "${fileDirname}/${fileBasenameNoExtension}"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "detail": "Compile and run C++ file without debugging"
+        },
+
+        // Flutter/Dart Task
+        {
+            "label": "Run Dart File",
+            "type": "shell",
+            "command": "dart",
+            "args": [
+                "${file}"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [],
+            "detail": "Run Dart file without debugging"
+        }
+    ]
+}
